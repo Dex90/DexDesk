@@ -1,0 +1,62 @@
+# DexDesk — riassunto del progetto (per persone e altre IA)
+
+> Questo file va tenuto aggiornato a ogni modifica importante. Chi continua il lavoro
+> (Claude, ChatGPT, Antigravity/Gemini o altri) deve leggerlo per primo e aggiornarlo alla fine.
+
+## Cos'è
+DexDesk è l'app di controllo remoto personale di **Dex90** (l'utente), open source,
+costruita come **fork di RustDesk** (repository `github.com/Dex90/DexDesk`, licenza AGPL-3.0).
+Obiettivo: un'unica app (Windows + Android, poi web) per controllare i propri PC da ovunque,
+gratis, con server proprio sul mini PC di casa.
+
+L'utente **non programma**: vuole tutto pronto, "un clic", spiegato in italiano semplice.
+Vuole ricevere **schermate di anteprima prima** che si costruiscano nuove interfacce.
+Tutto deve essere **gratis**. Niente app extra da installare oltre a DexDesk.
+
+## Funzioni richieste (stato)
+| Funzione | Stato | Dove |
+|---|---|---|
+| Nome DexDesk, logo, italiano, qualità alta di default | fatto (in compilazione) | `dexdesk/config.json`, `src/dexdesk.rs`, icone in `res/` e `flutter/android/.../mipmap-*` |
+| Trascinare file dal PC sullo schermo remoto (desktop) | scritto, da verificare in build | `flutter/lib/desktop/pages/remote_page.dart` (`_dexDropTarget`), `file_manager_page.dart` (`_dexUploadDroppedFiles`), `utils/multi_window_manager.dart` (`uploadPaths`) |
+| Pulsante **Accendi** (Wake on LAN anche da fuori casa) | scritto, da verificare | app: `flutter/lib/dexdesk/wake.dart` + voce menu in `common/widgets/peer_card.dart`; servizio casa: `dexdesk/server/dexwake/` (Go) |
+| Modalità **Gioco** stile Moonlight dentro la stessa app Android | scritto, da verificare | `dexdesk/game/embed.sh` (in CI copia Moonlight v12.1 come modulo `:moonlight`), pulsante joystick in `flutter/lib/mobile/pages/home_page.dart`, apertura in `MainActivity.kt` (`dex_open_game`). Sul PC serve **Sunshine** |
+| Mouse touch/touchpad, gesti, tastiera speciale | già presenti in RustDesk; Moonlight ha joystick a schermo | — |
+| Accesso da web | da fare | RustDesk web client ufficiale NON è open source |
+| Server sul mini PC (ID server + relay + Accendi) | da fare | serve sapere se il mini PC è Windows o Linux |
+
+## Decisioni prese con l'utente
+- Base: RustDesk (non scrivere da zero). Una sola app, niente "DexDesk Gioco" separato.
+- Server: per ora sul **mini PC di casa sempre acceso** (Oracle Cloud scartato: troppo complicato da registrare).
+- Indirizzo fisso: l'utente non vuole link che cambiano (Cloudflare quick tunnel) né app extra (Tailscale).
+  Vuole un unico account tipo ngrok. RustDesk supporta il trasporto **WebSocket**
+  (`allow-websocket=Y`): con un dominio fa `wss://dominio/ws/id` e `wss://dominio/ws/relay`
+  (vedi `libs/hbb_common/src/websocket.rs::check_ws`), quindi tutto può passare da **un solo
+  indirizzo HTTPS** con un piccolo proxy sul mini PC. Limite ngrok gratis: 1 GB/mese di traffico.
+  Scelta finale in attesa di risposta dell'utente.
+- Firma APK: chiave fissa `dexdesk/debug.keystore` (password `android`, alias `androiddebugkey`)
+  così gli aggiornamenti si installano sopra senza disinstallare. È pubblica nel repo: accettato per uso personale.
+- Package Android: `com.dex90.dexdesk` (namespace Kotlin resta `com.carriez.flutter_hbb`).
+
+## Come si compila (tutto su GitHub, gratis)
+- Workflow `.github/workflows/dexdesk.yml` (parte a ogni push su `master` o a mano da Actions).
+  Richiama `flutter-build.yml` con `dexdesk-only: true`, che salta macOS/iOS/Linux.
+- Risultati nella release GitHub con tag **`dexdesk`** (exe/msi Windows, APK Android).
+- Il branch di lavoro è `dexdesk`; `master` = versione che si compila.
+- Regole del codice RustDesk: vedi `AGENTS.md` (modifiche minime, `it.rs` non si tocca, niente `flutter_rust_bridge_codegen`).
+- Non c'è Flutter/Dart nell'ambiente cloud di Claude: gli errori Dart si vedono solo nella build GitHub.
+
+## Servizio "Dex Wake" (Accendi)
+- Programma Go in `dexdesk/server/dexwake/` (compila per Windows e Linux con `go build`).
+- `dexwake -add "ID|Nome|MAC"` registra un PC; `dexwake -token` mostra il codice; `dexwake` avvia il servizio su `127.0.0.1:8787`.
+- API: `POST /wake?id=<ID>` con `Authorization: Bearer <codice>`; pagina web semplice su `/`.
+- Blocca un IP dopo 10 codici sbagliati in 15 minuti.
+
+## Prossimi passi
+1. Controllare la prima build GitHub; correggere gli errori.
+2. Unire il branch `dexdesk` in `master` (trascina file, Accendi, Gioco) e ricompilare.
+3. Pacchetto mini PC: hbbs/hbbr (rustdesk-server), Dex Wake, proxy unico + tunnel con indirizzo fisso; mettere server e chiave in `dexdesk/config.json`.
+4. Installer PC con Sunshine per la modalità Gioco.
+5. Accesso web.
+
+## Registro
+- 2026-12-02: creato fork, marchio DexDesk, build GitHub, trascina file, Accendi + Dex Wake, Gioco integrato (Claude).
