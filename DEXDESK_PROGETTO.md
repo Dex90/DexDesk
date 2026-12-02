@@ -23,7 +23,7 @@ Tutto deve essere **gratis**. Niente app extra da installare oltre a DexDesk.
 | Mouse touch/touchpad, gesti, tastiera speciale | già presenti in RustDesk; Moonlight ha joystick a schermo | — |
 | Connessione che resta attiva quando l'app Android va in background | scritto, da verificare | `DexSessionService.kt` (servizio in primo piano + wake lock + Wi-Fi lock, notifica "DexDesk connesso"), avviato/fermato da `mobile/pages/remote_page.dart` via `dex_keep_session` |
 | Accesso da web | da fare | RustDesk web client ufficiale NON è open source |
-| Server sul mini PC (ID server + relay + Accendi + tunnel) | pacchetto copiato in `C:\Users\Admin\Downloads\DexDesk-Server` sul mini PC ("dexia"), installazione da avviare | `dexdesk/server/dexserver` (Go) + `dexdesk/server/installer` (Installa.cmd/installa.ps1) |
+| Server sul mini PC (ID server + relay + Accendi + tunnel) | INSTALLATO sul mini PC "dexia" in `C:\DexDeskServer` (tunnel Cloudflare `dexdesk` id 5c126e55-…, https://dex90desk.dpdns.org/health risponde ok) | `dexdesk/server/dexserver` (Go) + `dexdesk/server/installer` (Installa.cmd/installa.ps1) |
 
 ## Decisioni prese con l'utente
 - Colori: **verde**, non blu (tema `MyTheme` in `flutter/lib/common.dart`: #16A34A; logo verde in `dexdesk/icon.svg`).
@@ -68,6 +68,7 @@ Tutto deve essere **gratis**. Niente app extra da installare oltre a DexDesk.
 5. Accesso web.
 
 ## Registro
+- 2026-12-02: Dex Server installato sul mini PC ("dexia"), tunnel Cloudflare attivo; codice Accendi salvato sul Desktop del mini PC. Il PC da accendere non è ancora registrato (`dexserver -add`).
 - 2026-12-02: APK installato dall'utente (Play Protect blocca l'installazione da file: serve disattivare la scansione o adb). Richiesta: la connessione NON deve chiudersi uscendo dall'app → aggiunto DexSessionService. File della release rinominati `DexDesk-*` (workflow `dexdesk-rinomina.yml`).
 - 2026-12-02: terza build (872416f) RIUSCITA: Windows x64/ARM64 e APK aarch64/armv7/x86_64 nella release `dexdesk` (i file si chiamano ancora `rustdesk-1.5.3-*`). Da provare sul telefono e sul PC.
 - 2026-12-02: seconda build: Windows OK; Android fermo su `ic_launcher_background` mancante nel modulo Moonlight → `embed.sh` non cancella più le icone di Moonlight (quelle di DexDesk le sostituiscono comunque).
