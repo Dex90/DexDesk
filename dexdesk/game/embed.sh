@@ -47,6 +47,13 @@ for act in [".PcView", ".ShortcutTrampoline", ".AppView", ".preferences.StreamSe
 x = x.replace('android:authorities="poster.${applicationId}"', 'android:authorities="poster.${applicationId}.gioco"')
 assert "<application>" in x and "LAUNCHER" not in x
 mf.write_text(x)
+# anche i manifest dei flavor root/nonRoot impostano l'etichetta dell'app
+for fl in ("nonRoot", "root"):
+    fm = m / f"src/{fl}/AndroidManifest.xml"
+    if fm.exists():
+        y = re.sub(r"\s*android:label=\"@string/app_label[a-z_]*\"", "", fm.read_text())
+        assert "app_label" not in y
+        fm.write_text(y)
 
 pc = m / "src/main/java/com/limelight/PosterContentProvider.java"
 p = pc.read_text()

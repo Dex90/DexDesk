@@ -93,14 +93,7 @@ ingress:
   foreach ($kv in @{ listen='127.0.0.1:8080'; domain=$Domain; supervise=$true }.GetEnumerator()) {
     $cfg | Add-Member -NotePropertyName $kv.Key -NotePropertyValue $kv.Value -Force }
   if (-not $cfg.pcs) { $cfg | Add-Member -NotePropertyName pcs -NotePropertyValue @() -Force }
-  Info 'Vuoi registrare il PC da accendere a distanza? (puoi farlo anche dopo)'
-  $pid2 = Read-Host '       ID DexDesk del PC (invio per saltare)'
-  if ($pid2) {
-    $name = Read-Host '       Nome (es. PC Grande)'
-    $mac  = Read-Host '       Indirizzo MAC (es. AA-BB-CC-DD-EE-FF)'
-    $pcs = @($cfg.pcs | Where-Object { $_.id -ne $pid2 }) + [pscustomobject]@{ id=$pid2; name=$name; mac=$mac }
-    $cfg | Add-Member -NotePropertyName pcs -NotePropertyValue $pcs -Force
-  }
+  Info 'PC da accendere: si aggiungono dopo con  dexserver -add "ID|Nome|MAC"'
   SaveJson $cfg $cfgFile
   icacls $cfgFile /inheritance:r /grant:r '*S-1-5-18:F' '*S-1-5-32-544:F' | Out-Null
   Ok 'configurazione salvata'

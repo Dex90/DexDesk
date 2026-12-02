@@ -22,7 +22,7 @@ Tutto deve essere **gratis**. Niente app extra da installare oltre a DexDesk.
 | Modalità **Gioco** stile Moonlight dentro la stessa app Android | scritto, da verificare | `dexdesk/game/embed.sh` (in CI copia Moonlight v12.1 come modulo `:moonlight`), pulsante joystick in `flutter/lib/mobile/pages/home_page.dart`, apertura in `MainActivity.kt` (`dex_open_game`). Sul PC serve **Sunshine** |
 | Mouse touch/touchpad, gesti, tastiera speciale | già presenti in RustDesk; Moonlight ha joystick a schermo | — |
 | Accesso da web | da fare | RustDesk web client ufficiale NON è open source |
-| Server sul mini PC (ID server + relay + Accendi + tunnel) | pacchetto pronto, da installare | `dexdesk/server/dexserver` (Go) + `dexdesk/server/installer` (Installa.cmd/installa.ps1) |
+| Server sul mini PC (ID server + relay + Accendi + tunnel) | pacchetto copiato in `C:\Users\Admin\Downloads\DexDesk-Server` sul mini PC ("dexia"), installazione da avviare | `dexdesk/server/dexserver` (Go) + `dexdesk/server/installer` (Installa.cmd/installa.ps1) |
 
 ## Decisioni prese con l'utente
 - Colori: **verde**, non blu (tema `MyTheme` in `flutter/lib/common.dart`: #16A34A; logo verde in `dexdesk/icon.svg`).
@@ -67,6 +67,8 @@ Tutto deve essere **gratis**. Niente app extra da installare oltre a DexDesk.
 5. Accesso web.
 
 ## Registro
+- 2026-12-02: prima build completa: Windows x64/ARM64 OK; Android fallita per conflitto `android:label` col manifest del flavor `nonRoot`/`root` di Moonlight → corretto in `dexdesk/game/embed.sh`. Branch `dexdesk` unito in `master`.
+- 2026-12-02: pacchetto server rigenerato con NUOVA chiave (la vecchia privata non si trovava); installer senza domande (PC da accendere: `dexserver -add`).
 - 2026-12-02: nameserver Cloudflare (blair/tanner) impostati su DigitalPlat; pacchetto Dex Server per mini PC preparato.
 - 2026-12-02: registrato dominio dex90desk.dpdns.org; in corso aggiunta a Cloudflare.
 - 2026-12-02: tema e logo verdi; anteprime inviate all'utente prima delle schermate.
