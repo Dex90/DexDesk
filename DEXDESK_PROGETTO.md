@@ -60,13 +60,14 @@ Tutto deve essere **gratis**. Niente app extra da installare oltre a DexDesk.
 - Blocca un IP dopo 10 codici sbagliati in 15 minuti.
 
 ## Prossimi passi
-1. Controllare la prima build GitHub; correggere gli errori.
-2. Unire il branch `dexdesk` in `master` (trascina file, Accendi, Gioco) e ricompilare.
+1. Far provare all'utente APK e exe (trascina file, Accendi, Gioco).
+2. Avviare l'installazione del server sul mini PC (cartella Download\DexDesk-Server).
 3. Pacchetto mini PC: hbbs/hbbr (rustdesk-server), Dex Wake, proxy unico + tunnel con indirizzo fisso; mettere server e chiave in `dexdesk/config.json`.
 4. Installer PC con Sunshine per la modalità Gioco.
 5. Accesso web.
 
 ## Registro
+- 2026-12-02: terza build (872416f) RIUSCITA: Windows x64/ARM64 e APK aarch64/armv7/x86_64 nella release `dexdesk` (i file si chiamano ancora `rustdesk-1.5.3-*`). Da provare sul telefono e sul PC.
 - 2026-12-02: seconda build: Windows OK; Android fermo su `ic_launcher_background` mancante nel modulo Moonlight → `embed.sh` non cancella più le icone di Moonlight (quelle di DexDesk le sostituiscono comunque).
 - 2026-12-02: prima build completa: Windows x64/ARM64 OK; Android fallita per conflitto `android:label` col manifest del flavor `nonRoot`/`root` di Moonlight → corretto in `dexdesk/game/embed.sh`. Branch `dexdesk` unito in `master`.
 - 2026-12-02: pacchetto server rigenerato con NUOVA chiave (la vecchia privata non si trovava); installer senza domande (PC da accendere: `dexserver -add`).
