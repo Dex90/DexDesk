@@ -1,14 +1,17 @@
 {
   "app-name": "DexDesk",
   "default-settings": {
-    "custom-rendezvous-server": "",
-    "relay-server": "",
-    "key": "",
+    "custom-rendezvous-server": "dex90desk.dpdns.org",
+    "relay-server": "dex90desk.dpdns.org",
+    "key": "C/QmP3JBCp58RRywIO99AJQXcfV9fbqHnXcVE2E9iSM=",
     "enable-udp-punch": "Y",
-    "enable-ipv6-punch": "Y"
+    "enable-ipv6-punch": "Y",
+    "api-server": "https://dex90desk.dpdns.org",
+    "allow-websocket": "Y"
   },
   "default-local-settings": {
-    "lang": "it"
+    "lang": "it",
+    "dex-wake-url": "https://dex90desk.dpdns.org"
   },
   "default-display-settings": {
     "image_quality": "best",

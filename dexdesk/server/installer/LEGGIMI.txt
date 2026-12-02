@@ -1,0 +1,9 @@
+DexDesk Server - mini PC
+
+1. Estrai questa cartella dove vuoi (es. Download).
+2. Doppio clic su "Installa.cmd" e premi Si' alla richiesta di Windows.
+3. Si apre il browser su Cloudflare: scegli dex90desk.dpdns.org e premi "Authorize".
+4. Se vuoi, scrivi ID, nome e MAC del PC da accendere a distanza (oppure premi Invio).
+5. Alla fine trovi sul Desktop il file "DexDesk - codice Accendi.txt".
+
+Per reinstallare o aggiornare basta rifare il doppio clic su Installa.cmd.

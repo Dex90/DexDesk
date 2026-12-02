@@ -1,6 +1,7 @@
-// Dex Wake: servizio "Accendi" di DexDesk. Gira sul mini PC sempre acceso,
-// riceve la richiesta dall'app (anche da fuori casa, tramite tunnel Cloudflare)
-// e manda il pacchetto Wake on LAN al PC sulla rete di casa.
+// Dex Server: il "centralino" di DexDesk sul mini PC sempre acceso.
+//   - avvia e tiene accesi hbbs/hbbr (server RustDesk) e il tunnel Cloudflare;
+//   - smista su un solo indirizzo HTTPS: /ws/id e /ws/relay (WebSocket di DexDesk),
+//     /wake (Accendi, Wake on LAN sulla rete di casa) e la pagina web /.
 package main
 
 import (
@@ -32,6 +33,10 @@ type Config struct {
 	Listen string `json:"listen"`
 	Token  string `json:"token"`
 	PCs    []PC   `json:"pcs"`
+	// Domain: indirizzo pubblico, es. dex90desk.dpdns.org
+	Domain string `json:"domain"`
+	// Supervise: se vero avvia e controlla hbbs, hbbr e cloudflared
+	Supervise bool `json:"supervise"`
 }
 
 var (
@@ -48,7 +53,7 @@ func loadConfig() error {
 		if _, err := rand.Read(b); err != nil {
 			return err
 		}
-		cfg = Config{Listen: "127.0.0.1:8787", Token: hex.EncodeToString(b), PCs: []PC{}}
+		cfg = Config{Listen: "127.0.0.1:8787", Token: hex.EncodeToString(b), PCs: []PC{}, Supervise: true}
 		return saveConfig()
 	}
 	if err != nil {
@@ -237,6 +242,7 @@ func handleIndex(w http.ResponseWriter, r *http.Request) {
 		http.NotFound(w, r)
 		return
 	}
+	w.Header().Set("Cache-Control", "no-store")
 	mu.Lock()
 	pcs := append([]PC(nil), cfg.PCs...)
 	mu.Unlock()
@@ -246,7 +252,7 @@ func handleIndex(w http.ResponseWriter, r *http.Request) {
 
 func main() {
 	exe, _ := os.Executable()
-	flag.StringVar(&cfgPath, "config", filepath.Join(filepath.Dir(exe), "dexwake.json"), "file di configurazione")
+	flag.StringVar(&cfgPath, "config", filepath.Join(filepath.Dir(exe), "dexserver.json"), "file di configurazione")
 	add := flag.String("add", "", "registra un PC: \"ID|Nome|MAC\"")
 	wakeNow := flag.String("wake", "", "accende subito il PC con questo ID o nome")
 	showToken := flag.Bool("token", false, "mostra il codice di accesso")
@@ -296,11 +302,16 @@ func main() {
 		return
 	}
 
+	if cfg.Supervise {
+		startServices(filepath.Dir(exe))
+	}
 	mux := http.NewServeMux()
+	mux.Handle("/ws/id", wsProxy("127.0.0.1:21118"))
+	mux.Handle("/ws/relay", wsProxy("127.0.0.1:21119"))
 	mux.HandleFunc("/", handleIndex)
 	mux.HandleFunc("/wake", handleWake)
 	mux.HandleFunc("/health", func(w http.ResponseWriter, r *http.Request) { w.Write([]byte("ok")) })
-	srv := &http.Server{Addr: cfg.Listen, Handler: mux, ReadTimeout: 10 * time.Second, WriteTimeout: 10 * time.Second}
-	log.Printf("Dex Wake in ascolto su %s", cfg.Listen)
+	srv := &http.Server{Addr: cfg.Listen, Handler: mux, ReadHeaderTimeout: 10 * time.Second}
+	log.Printf("Dex Server in ascolto su %s", cfg.Listen)
 	log.Fatal(srv.ListenAndServe())
 }

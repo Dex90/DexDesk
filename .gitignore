@@ -60,3 +60,6 @@ flutter/web/
 /third_party/libdrmtap/
 # Local git worktrees
 .worktrees/
+
+# chiavi private del server DexDesk: mai nel repository
+id_ed25519
