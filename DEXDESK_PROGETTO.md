@@ -68,6 +68,7 @@ Tutto deve essere **gratis**. Niente app extra da installare oltre a DexDesk.
 5. Accesso web.
 
 ## Registro
+- 2026-12-02: installazione Windows falliva ("Impossibile trovare C:\Program Files\DexDesk\DexDesk.exe": `install_me` copiava `rustdesk.exe` senza rinominarlo) → aggiunto `rename_exe_cmd` in `install_me` (come già fa l'aggiornamento). Proprietà dell'exe ora "DexDesk" (Cargo.toml, libs/portable/Cargo.toml, Runner.rc).
 - 2026-12-02: Dex Server installato sul mini PC ("dexia"), tunnel Cloudflare attivo; codice Accendi salvato sul Desktop del mini PC. Il PC da accendere non è ancora registrato (`dexserver -add`).
 - 2026-12-02: APK installato dall'utente (Play Protect blocca l'installazione da file: serve disattivare la scansione o adb). Richiesta: la connessione NON deve chiudersi uscendo dall'app → aggiunto DexSessionService. File della release rinominati `DexDesk-*` (workflow `dexdesk-rinomina.yml`).
 - 2026-12-02: terza build (872416f) RIUSCITA: Windows x64/ARM64 e APK aarch64/armv7/x86_64 nella release `dexdesk` (i file si chiamano ancora `rustdesk-1.5.3-*`). Da provare sul telefono e sul PC.
