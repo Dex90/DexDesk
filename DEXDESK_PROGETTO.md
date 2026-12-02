@@ -27,7 +27,7 @@ Tutto deve essere **gratis**. Niente app extra da installare oltre a DexDesk.
 ## Decisioni prese con l'utente
 - Colori: **verde**, non blu (tema `MyTheme` in `flutter/lib/common.dart`: #16A34A; logo verde in `dexdesk/icon.svg`).
 - Modalità Gioco: priorità bassa, l'utente valuta; se non va bene continua a usare i programmi che già usa.
-- Indirizzo fisso: **Cloudflare gratis + dominio gratis DigitalPlat**. Dominio registrato: **dex90desk.dpdns.org** (account DigitalPlat verificato con GitHub Dex90, scade 2/12/2027, rinnovo gratis entro 120 giorni dalla scadenza; delega DNS "Configure later" → da puntare ai nameserver Cloudflare). Account Cloudflare creato dall'utente (login Google). NON pagare Cloudflare Nations/residency su DigitalPlat.
+- Indirizzo fisso: **Cloudflare gratis + dominio gratis DigitalPlat**. Dominio registrato: **dex90desk.dpdns.org** (account DigitalPlat verificato con GitHub Dex90, scade 2/12/2027, rinnovo gratis entro 120 giorni dalla scadenza; delega DNS "Configure later" → da puntare ai nameserver Cloudflare). Account Cloudflare creato dall'utente (login Google). NON pagare Cloud Nations/residency su DigitalPlat.
 - Base: RustDesk (non scrivere da zero). Una sola app, niente "DexDesk Gioco" separato.
 - Server: per ora sul **mini PC di casa sempre acceso** (Oracle Cloud scartato: troppo complicato da registrare).
 - Indirizzo fisso: l'utente non vuole link che cambiano (Cloudflare quick tunnel) né app extra (Tailscale).
