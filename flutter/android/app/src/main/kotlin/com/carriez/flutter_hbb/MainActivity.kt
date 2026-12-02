@@ -290,6 +290,10 @@ class MainActivity : FlutterActivity() {
             if (documentPicker.handle(call, result)) return@setMethodCallHandler
             // make sure result will be invoked, otherwise flutter will await forever
             when (call.method) {
+                "dex_keep_session" -> {
+                    DexSessionService.set(this, call.arguments == true)
+                    result.success(true)
+                }
                 "dex_open_game" -> {
                     try {
                         val cls = Class.forName("com.limelight.PcView")

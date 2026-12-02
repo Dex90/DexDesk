@@ -21,6 +21,7 @@ Tutto deve essere **gratis**. Niente app extra da installare oltre a DexDesk.
 | Pulsante **Accendi** (Wake on LAN anche da fuori casa) | scritto, da verificare | app: `flutter/lib/dexdesk/wake.dart` + voce menu in `common/widgets/peer_card.dart`; servizio casa: `dexdesk/server/dexwake/` (Go) |
 | Modalità **Gioco** stile Moonlight dentro la stessa app Android | scritto, da verificare | `dexdesk/game/embed.sh` (in CI copia Moonlight v12.1 come modulo `:moonlight`), pulsante joystick in `flutter/lib/mobile/pages/home_page.dart`, apertura in `MainActivity.kt` (`dex_open_game`). Sul PC serve **Sunshine** |
 | Mouse touch/touchpad, gesti, tastiera speciale | già presenti in RustDesk; Moonlight ha joystick a schermo | — |
+| Connessione che resta attiva quando l'app Android va in background | scritto, da verificare | `DexSessionService.kt` (servizio in primo piano + wake lock + Wi-Fi lock, notifica "DexDesk connesso"), avviato/fermato da `mobile/pages/remote_page.dart` via `dex_keep_session` |
 | Accesso da web | da fare | RustDesk web client ufficiale NON è open source |
 | Server sul mini PC (ID server + relay + Accendi + tunnel) | pacchetto copiato in `C:\Users\Admin\Downloads\DexDesk-Server` sul mini PC ("dexia"), installazione da avviare | `dexdesk/server/dexserver` (Go) + `dexdesk/server/installer` (Installa.cmd/installa.ps1) |
 
@@ -67,6 +68,7 @@ Tutto deve essere **gratis**. Niente app extra da installare oltre a DexDesk.
 5. Accesso web.
 
 ## Registro
+- 2026-12-02: APK installato dall'utente (Play Protect blocca l'installazione da file: serve disattivare la scansione o adb). Richiesta: la connessione NON deve chiudersi uscendo dall'app → aggiunto DexSessionService. File della release rinominati `DexDesk-*` (workflow `dexdesk-rinomina.yml`).
 - 2026-12-02: terza build (872416f) RIUSCITA: Windows x64/ARM64 e APK aarch64/armv7/x86_64 nella release `dexdesk` (i file si chiamano ancora `rustdesk-1.5.3-*`). Da provare sul telefono e sul PC.
 - 2026-12-02: seconda build: Windows OK; Android fermo su `ic_launcher_background` mancante nel modulo Moonlight → `embed.sh` non cancella più le icone di Moonlight (quelle di DexDesk le sostituiscono comunque).
 - 2026-12-02: prima build completa: Windows x64/ARM64 OK; Android fallita per conflitto `android:label` col manifest del flavor `nonRoot`/`root` di Moonlight → corretto in `dexdesk/game/embed.sh`. Branch `dexdesk` unito in `master`.

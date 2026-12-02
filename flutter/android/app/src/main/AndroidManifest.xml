@@ -103,6 +103,16 @@
             android:name=".FloatingWindowService"
             android:enabled="true" />
 
+        <service
+            android:name=".DexSessionService"
+            android:enabled="true"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Keep the remote desktop session alive in background" />
+        </service>
+
         <!--
  Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java
