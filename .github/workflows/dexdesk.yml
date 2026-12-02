@@ -7,6 +7,7 @@ on:
     paths-ignore:
       - "**.md"
       - "dexdesk/server/**"
+      - ".github/workflows/dexdesk-rinomina.yml"
 
 permissions:
   contents: write

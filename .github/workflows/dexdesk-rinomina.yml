@@ -1,0 +1,30 @@
+name: DexDesk Rinomina
+
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["DexDesk Build"]
+    types: [completed]
+
+permissions:
+  contents: write
+
+jobs:
+  rinomina:
+    runs-on: ubuntu-latest
+    steps:
+      - name: File della release con il nome DexDesk
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -e
+          mkdir -p d && cd d
+          for f in $(gh release view dexdesk -R "$REPO" --json assets -q '.assets[].name' | grep '^rustdesk-' || true); do
+            n="DexDesk-${f#rustdesk-*-}"
+            gh release download dexdesk -R "$REPO" -p "$f" --clobber
+            mv "$f" "$n"
+            gh release upload dexdesk -R "$REPO" "$n" --clobber
+            gh release delete-asset dexdesk -R "$REPO" "$f" -y
+            echo "$f -> $n"
+          done
