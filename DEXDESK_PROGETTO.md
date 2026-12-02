@@ -53,7 +53,7 @@ Tutto deve essere **gratis**. Niente app extra da installare oltre a DexDesk.
 - Su `127.0.0.1:8080`: `/ws/id`→hbbs WebSocket :21118, `/ws/relay`→hbbr WebSocket :21119, `/wake` (Accendi), `/` pagina Accendi, `/health`.
 - Tunnel Cloudflare con nome `dexdesk` → `https://dex90desk.dpdns.org` → `127.0.0.1:8080`.
 - Installazione: cartella `DexDesk-Server` con Installa.cmd (admin) → copia in `C:\DexDeskServer`, `cloudflared tunnel login`, crea tunnel e DNS, attività pianificata "DexDesk Server" (SYSTEM, all'avvio), regole firewall rete privata 21115-21119.
-- Chiave pubblica server: `C/QmP3JBCp58RRywIO99AJQXcfV9fbqHnXcVE2E9iSM=` (in `dexdesk/config.json`). La chiave PRIVATA `id_ed25519` NON è nel repository: è solo nel pacchetto dato all'utente e in `C:\DexDeskServer`. Se si perde: nuova coppia con `rustdesk-utils genkeypair`, aggiornare `config.json` e ricompilare l'app.
+- Chiave pubblica server: `pWcy9Yt96vmj290DalxRnsJJGYPCIo3XPcg1tuLkWCA=` (in `dexdesk/config.json`). La chiave PRIVATA `id_ed25519` NON è nel repository: è solo nel pacchetto dato all'utente e in `C:\DexDeskServer`. Se si perde: nuova coppia con `rustdesk-utils genkeypair`, aggiornare `config.json` e ricompilare l'app.
 - App: `allow-websocket=Y`, server/relay `dex90desk.dpdns.org`, `api-server` `https://dex90desk.dpdns.org` (serve per usare wss).
 - `dexserver -add "ID|Nome|MAC"` registra un PC; `dexserver -token` mostra il codice Accendi.
 - API: `POST /wake?id=<ID>` con `Authorization: Bearer <codice>`; pagina web semplice su `/`.

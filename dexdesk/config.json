@@ -3,7 +3,7 @@
   "default-settings": {
     "custom-rendezvous-server": "dex90desk.dpdns.org",
     "relay-server": "dex90desk.dpdns.org",
-    "key": "C/QmP3JBCp58RRywIO99AJQXcfV9fbqHnXcVE2E9iSM=",
+    "key": "pWcy9Yt96vmj290DalxRnsJJGYPCIo3XPcg1tuLkWCA=",
     "enable-udp-punch": "Y",
     "enable-ipv6-punch": "Y",
     "api-server": "https://dex90desk.dpdns.org",
