@@ -1,0 +1,18 @@
+{
+  "app-name": "DexDesk",
+  "default-settings": {
+    "custom-rendezvous-server": "",
+    "relay-server": "",
+    "key": "",
+    "enable-udp-punch": "Y",
+    "enable-ipv6-punch": "Y"
+  },
+  "default-local-settings": {
+    "lang": "it"
+  },
+  "default-display-settings": {
+    "image_quality": "best",
+    "custom-fps": "60",
+    "codec-preference": "auto"
+  }
+}

@@ -1,0 +1,28 @@
+name: DexDesk Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths-ignore:
+      - "**.md"
+      - "dexdesk/server/**"
+
+permissions:
+  contents: write
+  actions: write
+  id-token: write
+  attestations: write
+
+concurrency:
+  group: dexdesk-build
+  cancel-in-progress: true
+
+jobs:
+  build:
+    uses: ./.github/workflows/flutter-build.yml
+    secrets: inherit
+    with:
+      upload-artifact: true
+      upload-tag: "dexdesk"
+      dexdesk-only: true
