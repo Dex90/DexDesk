@@ -290,6 +290,16 @@ class MainActivity : FlutterActivity() {
             if (documentPicker.handle(call, result)) return@setMethodCallHandler
             // make sure result will be invoked, otherwise flutter will await forever
             when (call.method) {
+                "dex_open_game" -> {
+                    try {
+                        val cls = Class.forName("com.limelight.PcView")
+                        startActivity(Intent(this, cls))
+                        result.success(true)
+                    } catch (e: Exception) {
+                        Log.e(logTag, "DexDesk Gioco non disponibile: $e")
+                        result.success(false)
+                    }
+                }
                 "init_service" -> {
                     Intent(activity, MainService::class.java).also {
                         bindService(it, serviceConnection, Context.BIND_AUTO_CREATE)

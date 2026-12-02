@@ -1740,6 +1740,7 @@ jobs:
         run: |
           mkdir -p ~/.android
           cp ./dexdesk/debug.keystore ~/.android/debug.keystore
+          bash ./dexdesk/game/embed.sh
 
       - name: Build rustdesk
         shell: bash
@@ -1962,6 +1963,7 @@ jobs:
         run: |
           mkdir -p ~/.android
           cp ./dexdesk/debug.keystore ~/.android/debug.keystore
+          bash ./dexdesk/game/embed.sh
 
       - name: Build rustdesk
         shell: bash

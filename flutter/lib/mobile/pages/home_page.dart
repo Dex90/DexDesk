@@ -49,7 +49,14 @@ class HomePageState extends State<HomePage> {
     _pages.clear();
     if (!bind.isIncomingOnly()) {
       _pages.add(ConnectionPage(
-        appBarActions: [],
+        appBarActions: [
+          if (isAndroid)
+            IconButton(
+              tooltip: 'Gioco',
+              icon: const Icon(Icons.sports_esports),
+              onPressed: () => gFFI.invokeMethod("dex_open_game"),
+            ),
+        ],
       ));
     }
     if (isAndroid && !bind.isOutgoingOnly()) {
