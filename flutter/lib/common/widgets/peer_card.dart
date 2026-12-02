@@ -10,6 +10,7 @@ import 'package:get/get.dart';
 import 'package:provider/provider.dart';
 
 import '../../common.dart';
+import '../../dexdesk/wake.dart';
 import '../../common/formatter/id_formatter.dart';
 import '../../models/peer_model.dart';
 import '../../models/platform_model.dart';
@@ -581,6 +582,9 @@ abstract class BasePeerCard extends StatelessWidget {
       _viewCameraAction(context),
       _terminalAction(context),
     ];
+    if (peer.platform != kPeerPlatformAndroid) {
+      menuItems.insert(1, _dexWakeAction(peer.id));
+    }
 
     if (peer.platform == kPeerPlatformWindows) {
       menuItems.add(_terminalRunAsAdminAction(context));
@@ -768,6 +772,20 @@ abstract class BasePeerCard extends StatelessWidget {
           )),
       proc: () {
         connectInPeerTab(context, peer, tab, isRDP: true);
+      },
+      padding: menuPadding,
+      dismissOnClicked: true,
+    );
+  }
+
+  MenuEntryBase<String> _dexWakeAction(String id) {
+    return MenuEntryButton<String>(
+      childBuilder: (TextStyle? style) => Text('Accendi', style: style),
+      proc: () {
+        dexWake(id);
+        if (bind.mainGetLocalOption(key: kDexWakeUrl).trim().isEmpty) {
+          showDexWakeSettings();
+        }
       },
       padding: menuPadding,
       dismissOnClicked: true,

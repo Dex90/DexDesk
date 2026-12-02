@@ -60,7 +60,8 @@ class FileManagerPage extends StatefulWidget {
       required this.isSharedPassword,
       this.tabController,
       this.connToken,
-      this.forceRelay})
+      this.forceRelay,
+      this.uploadPaths})
       : super(key: key);
   final String id;
   final String? password;
@@ -68,6 +69,7 @@ class FileManagerPage extends StatefulWidget {
   final bool? isSharedPassword;
   final bool? forceRelay;
   final String? connToken;
+  final List<String>? uploadPaths;
   final DesktopTabController? tabController;
   final SimpleWrapper<State<FileManagerPage>?> _lastState = SimpleWrapper(null);
 
@@ -121,6 +123,35 @@ class _FileManagerPageState extends State<FileManagerPage>
       widget.tabController?.onSelected?.call(widget.id);
     });
     WidgetsBinding.instance.addObserver(this);
+    _dexUploadDroppedFiles();
+  }
+
+  // DexDesk: files dropped on the remote screen are uploaded to the
+  // remote folder that opens first (usually the remote home).
+  void _dexUploadDroppedFiles() async {
+    final paths = widget.uploadPaths;
+    if (paths == null || paths.isEmpty) return;
+    for (var i = 0; i < 120; i++) {
+      await Future.delayed(const Duration(milliseconds: 500));
+      if (!mounted) return;
+      if (model.remoteController.directory.value.path.isNotEmpty) break;
+    }
+    if (!mounted || model.remoteController.directory.value.path.isEmpty) {
+      return;
+    }
+    final items = SelectedItems(isLocal: true);
+    for (final path in paths) {
+      final isDir = FileSystemEntity.isDirectorySync(path);
+      if (!isDir && !File(path).existsSync()) continue;
+      items.add(Entry()
+        ..path = path
+        ..name = path.split(RegExp(r'[\\/]')).last
+        ..entryType = isDir ? 1 : 4
+        ..size = isDir ? 0 : File(path).lengthSync());
+    }
+    if (items.items.isEmpty) return;
+    await model.localController
+        .sendFiles(items, model.remoteController.directoryData());
   }
 
   @override

@@ -59,6 +59,7 @@ class _FileManagerTabPageState extends State<FileManagerTabPage> {
           tabController: tabController,
           forceRelay: params['forceRelay'],
           connToken: params['connToken'],
+          uploadPaths: (params['uploadPaths'] as List?)?.cast<String>(),
         )));
   }
 
@@ -97,6 +98,7 @@ class _FileManagerTabPageState extends State<FileManagerTabPage> {
               tabController: tabController,
               forceRelay: args['forceRelay'],
               connToken: args['connToken'],
+              uploadPaths: (args['uploadPaths'] as List?)?.cast<String>(),
             )));
       } else if (call.method == "onDestroy") {
         tabController.clear();

@@ -1,6 +1,8 @@
 import 'dart:async';
 
 import 'package:desktop_multi_window/desktop_multi_window.dart';
+import 'package:desktop_drop/desktop_drop.dart';
+import 'package:flutter_hbb/utils/multi_window_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/scheduler.dart';
@@ -711,6 +713,29 @@ class _RemotePageState extends State<RemotePage>
         ),
       );
 
+  // DexDesk: drop local files on the remote screen to send them.
+  Widget _dexDropTarget(Widget child) {
+    if (isWeb) return child;
+    return DropTarget(
+        onDragDone: (detail) {
+          final paths = detail.files
+              .map((f) => f.path)
+              .where((p) => p.isNotEmpty)
+              .toList();
+          if (paths.isEmpty) return;
+          showToast(translate('Transfer file'));
+          rustDeskWinManager.newFileTransfer(widget.id,
+              loginMethod: bind.sessionGetCommonSync(
+                      sessionId: _ffi.sessionId,
+                      key: 'login_method',
+                      param: '') ??
+                  '',
+              connToken: bind.sessionGetConnToken(sessionId: _ffi.sessionId),
+              uploadPaths: paths);
+        },
+        child: child);
+  }
+
   Widget buildBody(BuildContext context) {
     remoteToolbar(BuildContext context) => RemoteToolbar(
           id: widget.id,
@@ -759,7 +784,7 @@ class _RemotePageState extends State<RemotePage>
                     }
                   },
                   inputModel: _ffi.inputModel,
-                  child: getBodyForDesktop(context))),
+                  child: _dexDropTarget(getBodyForDesktop(context)))),
           Stack(
             children: [
               _ffi.ffiModel.pi.isSet.isTrue &&
