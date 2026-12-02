@@ -22,9 +22,12 @@ Tutto deve essere **gratis**. Niente app extra da installare oltre a DexDesk.
 | Modalità **Gioco** stile Moonlight dentro la stessa app Android | scritto, da verificare | `dexdesk/game/embed.sh` (in CI copia Moonlight v12.1 come modulo `:moonlight`), pulsante joystick in `flutter/lib/mobile/pages/home_page.dart`, apertura in `MainActivity.kt` (`dex_open_game`). Sul PC serve **Sunshine** |
 | Mouse touch/touchpad, gesti, tastiera speciale | già presenti in RustDesk; Moonlight ha joystick a schermo | — |
 | Accesso da web | da fare | RustDesk web client ufficiale NON è open source |
-| Server sul mini PC (ID server + relay + Accendi) | da fare | serve sapere se il mini PC è Windows o Linux |
+| Server sul mini PC (ID server + relay + Accendi) | da fare | mini PC = **Windows**, sempre acceso |
 
 ## Decisioni prese con l'utente
+- Colori: **verde**, non blu (tema `MyTheme` in `flutter/lib/common.dart`: #16A34A; logo verde in `dexdesk/icon.svg`).
+- Modalità Gioco: priorità bassa, l'utente valuta; se non va bene continua a usare i programmi che già usa.
+- Indirizzo fisso: orientamento verso **Cloudflare gratis + dominio gratis DigitalPlat** (domain.digitalplat.org) con tunnel con nome.
 - Base: RustDesk (non scrivere da zero). Una sola app, niente "DexDesk Gioco" separato.
 - Server: per ora sul **mini PC di casa sempre acceso** (Oracle Cloud scartato: troppo complicato da registrare).
 - Indirizzo fisso: l'utente non vuole link che cambiano (Cloudflare quick tunnel) né app extra (Tailscale).
@@ -59,4 +62,5 @@ Tutto deve essere **gratis**. Niente app extra da installare oltre a DexDesk.
 5. Accesso web.
 
 ## Registro
+- 2026-12-02: tema e logo verdi; anteprime inviate all'utente prima delle schermate.
 - 2026-12-02: creato fork, marchio DexDesk, build GitHub, trascina file, Accendi + Dex Wake, Gioco integrato (Claude).
