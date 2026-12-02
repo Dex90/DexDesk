@@ -67,6 +67,7 @@ Tutto deve essere **gratis**. Niente app extra da installare oltre a DexDesk.
 5. Accesso web.
 
 ## Registro
+- 2026-12-02: seconda build: Windows OK; Android fermo su `ic_launcher_background` mancante nel modulo Moonlight → `embed.sh` non cancella più le icone di Moonlight (quelle di DexDesk le sostituiscono comunque).
 - 2026-12-02: prima build completa: Windows x64/ARM64 OK; Android fallita per conflitto `android:label` col manifest del flavor `nonRoot`/`root` di Moonlight → corretto in `dexdesk/game/embed.sh`. Branch `dexdesk` unito in `master`.
 - 2026-12-02: pacchetto server rigenerato con NUOVA chiave (la vecchia privata non si trovava); installer senza domande (PC da accendere: `dexserver -add`).
 - 2026-12-02: nameserver Cloudflare (blair/tanner) impostati su DigitalPlat; pacchetto Dex Server per mini PC preparato.

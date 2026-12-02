@@ -66,11 +66,7 @@ pr = m / "src/main/java/com/limelight/preferences/PreferenceConfiguration.java"
 pr.write_text(pr.read_text().replace('DEFAULT_RESOLUTION = "1280x720"', 'DEFAULT_RESOLUTION = "1920x1080"'))
 px = m / "src/main/res/xml/preferences.xml"
 px.write_text(px.read_text().replace('android:defaultValue="1280x720"', 'android:defaultValue="1920x1080"'))
-# le icone di DexDesk vincono su quelle di Moonlight
-for f in m.glob("src/main/res/mipmap-*/ic_launcher*"):
-    f.unlink()
-for f in m.glob("src/main/res/values/ic_launcher_background.xml"):
-    f.unlink()
+# le icone ic_launcher* restano: quelle dell'app DexDesk le sostituiscono in fase di unione
 PY
 
 # collega il modulo all'app
